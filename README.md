@@ -124,3 +124,122 @@ Après la correction :
   - tableau à un seul élément
   - tableau vide
   - tableau null (exception).
+## Exercice 4 – QuadraticEquation
+
+**Date :** 13/03/2026
+
+### Description
+La classe `QuadraticEquation` contient une méthode `solve` qui permet de résoudre une équation du second degré de la forme :
+
+ax² + bx + c = 0
+
+La méthode retourne :
+- un tableau contenant les racines réelles de l’équation
+- un tableau de taille 1 si l’équation possède une seule racine
+- `null` s’il n’existe aucune racine réelle
+- une exception si `a = 0`
+
+---
+
+### Tests effectués avant correction
+
+Les tests unitaires suivants ont été exécutés :
+
+1. **Deux solutions réelles**
+```
+solve(1, -3, 2)
+```
+racines attendues : 2 et 1
+
+2. **Une seule solution**
+```
+solve(1, 2, 1)
+```
+racine attendue : -1
+
+3. **Aucune solution réelle**
+```
+solve(1, 0, 1)
+```
+résultat attendu : `null`
+
+4. **Coefficient invalide**
+```
+solve(0, 2, 1)
+```
+exception attendue : `IllegalArgumentException`
+
+---
+
+### Analyse du code
+
+Le calcul du discriminant est correct :
+
+```
+double delta = (b * b) - (4 * a * c);
+```
+
+Les trois cas mathématiques sont bien traités :
+
+- `delta < 0` → aucune racine
+- `delta == 0` → une seule racine
+- `delta > 0` → deux racines
+
+Cependant, une **faiblesse dans le code** a été identifiée.
+
+---
+
+### Problème identifié
+
+La condition suivante est utilisée :
+
+```
+if (delta == 0)
+```
+
+Or `delta` est une valeur de type **double**.  
+Comparer directement des nombres flottants avec `==` peut produire des erreurs à cause des **approximations numériques**.
+
+Dans certains cas, `delta` peut être très proche de zéro sans être exactement égal à zéro.
+
+Exemple :
+
+```
+delta = 0.0000000001
+```
+
+Dans ce cas, le programme considère `delta > 0` alors que mathématiquement il devrait être considéré comme nul.
+
+---
+
+### Correction appliquée
+
+Création du fichier :
+
+```
+QuadraticEquationCorrection.java
+```
+
+La condition `delta == 0` a été remplacée par une comparaison avec une tolérance :
+
+```
+double epsilon = 1e-9;
+
+if (Math.abs(delta) < epsilon) {
+return new double[]{-b / (2 * a)};
+}
+```
+
+Cette modification permet de gérer correctement les erreurs de précision des nombres flottants.
+
+---
+
+### Résultat après correction
+
+Après l’application de la correction :
+
+- tous les tests unitaires passent correctement
+- les trois cas mathématiques sont correctement traités
+- la méthode est plus robuste face aux erreurs de précision
+
+---
