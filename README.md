@@ -52,4 +52,75 @@ while (i < j) {
 **Correction appliquée :**
 - Création du fichier `AnagramCorrection.java` avec :  
   - Boucle corrigée : `for (int i = 0; i < s1.length(); i++)`  
-  - Suppression des caractères non alphabétiques et normalisation des accents"le code corrigé prend on consédiration les lettres avec accent par example :é,à " 
+  - Suppression des caractères non alphabétiques et normalisation des accents"le code corrigé prend on consédiration les lettres avec accent par example :é,à "
+
+
+        ## Exercice 3 – BinarySearch
+
+**Date  :** 13/03/2026
+
+### Tests effectués avant correction
+Les tests unitaires suivants ont été exécutés :
+
+- Recherche d’un élément présent dans le tableau  
+  Exemple : binarySearch([1,3,5,7,9],5)
+
+- Recherche d’un élément absent  
+  Exemple : binarySearch([1,3,5,7,9],4)
+
+- Recherche du premier élément  
+  Exemple : binarySearch([1,3,5,7,9],1)
+
+- Recherche du dernier élément  
+  Exemple : binarySearch([1,3,5,7,9],9)
+
+- Tableau avec un seul élément
+
+- Tableau vide
+
+- Tableau null (exception attendue)
+
+### Erreurs rencontrées avant correction
+
+Lors de l’exécution des tests, l’erreur suivante a été observée :
+
+org.opentest4j.AssertionFailedError  
+Expected : 4  
+Actual   : -1
+
+Cette erreur apparaît lors du test de recherche du **dernier élément du tableau**.
+
+### Cause du problème
+
+La boucle de recherche binaire dans le code original est :
+
+```
+while (low < high)
+```
+
+Cette condition empêche la vérification du dernier indice possible lorsque `low == high`.  
+Dans certains cas, l’algorithme sort de la boucle sans vérifier la dernière position, ce qui provoque le retour `-1` même si l’élément est présent.
+
+### Correction appliquée
+
+Création du fichier **BinarySearchCorrection.java** avec la modification suivante :
+
+```
+while (low <= high)
+```
+
+Cette correction permet de vérifier également le cas où `low` est égal à `high`, garantissant que tous les indices possibles du tableau sont testés.
+
+### Résultat après correction
+
+Après la correction :
+
+- Tous les tests unitaires passent correctement.
+- La recherche fonctionne pour :
+  - élément présent
+  - élément absent
+  - premier élément
+  - dernier élément
+  - tableau à un seul élément
+  - tableau vide
+  - tableau null (exception).
