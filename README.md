@@ -29,3 +29,27 @@ while (i < j) {
     i++; // correction
     j--; // correction
 }
+## Exercice 2 – Anagram
+
+**Date :** 13/03/2026
+
+**Tests effectués avant correction :**
+- `isAnagram("chien","niche")` → test simple d’anagramme
+- `isAnagram("Dormitory","Dirty room")` → test d’anagramme avec espaces et casse différente
+- `isAnagram("chat","chien")` → test non-anagramme
+- `isAnagram(null,"test")` → test pour exception NullPointerException
+
+**Erreurs rencontrées lors des tests avant correction :**
+1. `java.lang.StringIndexOutOfBoundsException: Index 7 out of bounds for length 7`
+2. `java.lang.StringIndexOutOfBoundsException: Index 0 out of bounds for length 0`
+3. `java.lang.StringIndexOutOfBoundsException: Index 9 out of bounds for length 9`
+4. `java.lang.StringIndexOutOfBoundsException: Index 5 out of bounds for length 5`
+
+> **Cause :**
+- La boucle de comptage dans `Anagram.java` utilise `i <= s1.length()` au lieu de `i < s1.length()`.  
+- Les caractères non alphabétiques (espaces, accents, ponctuation) ne sont pas filtrés, ce qui provoque parfois des index hors limites.
+
+**Correction appliquée :**
+- Création du fichier `AnagramCorrection.java` avec :  
+  - Boucle corrigée : `for (int i = 0; i < s1.length(); i++)`  
+  - Suppression des caractères non alphabétiques et normalisation des accents"le code corrigé prend on consédiration les lettres avec accent par example :é,à " 
