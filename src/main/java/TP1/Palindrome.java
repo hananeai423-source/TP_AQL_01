@@ -19,8 +19,8 @@ public class Palindrome {
                 return false;
             }
 
-            i++;
-            j--;
+            j++;
+            i--;
         }
 
         return true;
