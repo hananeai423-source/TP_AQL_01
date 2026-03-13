@@ -167,3 +167,25 @@ for (int i = 0; i < symbols.length; i++) {
 | 58   | LVIII     |
 | 1994 | MCMXCIV   |
 | 3999 | MMMCMXCIX |
+## Exercice 6 – FizzBuzz
+
+**Date :** 13/03/2026
+
+### Description
+La méthode `fizzBuzz` renvoie :
+- "Fizz" si divisible par 3,
+- "Buzz" si divisible par 5,
+- "FizzBuzz" si divisible par 3 et 5,
+- sinon le nombre lui-même sous forme de chaîne.  
+  Elle lance une exception si n <= 1.
+
+### Tests effectués
+- Valeurs multiples de 3
+- Valeurs multiples de 5
+- Valeurs multiples de 3 et 5
+- Valeurs non multiples de 3 ni 5
+- Valeurs invalides <= 1 (exception attendue)
+
+### Résultat
+- Aucun bug détecté
+- Tous les tests passent correctement
